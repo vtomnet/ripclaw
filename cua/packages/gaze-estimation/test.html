@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gaze Model Performance Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 2rem;
+        display: flex;
+        justify-content: center;
+      }
+
+      main {
+        max-width: 780px;
+        width: 100%;
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: 1.8rem;
+      }
+
+      #log {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        background: rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        font-family: "Fira Code", "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+
+      .log-entry + .log-entry {
+        margin-top: 0.75rem;
+      }
+
+      .log-entry time {
+        font-size: 0.75rem;
+        opacity: 0.6;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Gaze Model Performance Test</h1>
+      <p>
+        This page loads <code>rn_sw_attention.onnx</code>, feeds it a static eye image, and records detailed timing for
+        session setup and inference runs. Open the browser console for verbose logs. Serve this page through the Vite
+        dev server to ensure bundling.
+      </p>
+      <button id="startBtn">Start</button>
+      <div id="log" role="log" aria-live="polite"></div>
+    </main>
+    <script type="module" src="/src/test.ts"></script>
+  </body>
+</html>

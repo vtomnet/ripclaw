@@ -1,0 +1,19 @@
+{
+  "name": "cua",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {},
+  "trustedDependencies": [
+    "@jitsi/robotjs",
+    "@tailwindcss/oxide",
+    "electron",
+    "esbuild",
+    "node-datachannel",
+    "protobufjs"
+  ],
+  "devDependencies": {
+    "vite": "^7.1.9"
+  }
+}

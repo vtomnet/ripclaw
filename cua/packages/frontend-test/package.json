@@ -1,0 +1,17 @@
+{
+  "name": "frontend-test",
+  "type": "module",
+  "main": "dist/index.js",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "electron": "^39.2.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "private": true,
+  "scripts": {
+    "build": "tsc && cp -R src/* dist",
+    "start": "bun run build && electron ."
+  }
+}

@@ -1,0 +1,58 @@
+# dependencies
+node_modules
+.venv
+
+# output
+out
+dist
+*.tgz
+
+# code coverage
+coverage
+*.lcov
+
+# logs
+logs
+*.log
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
+__pycache__
+
+# editor/tool config
+.idea
+.cursor
+.pi
+.DS_Store
+Session.vim
+
+# audio recordings & test audio
+recs/
+*.wav
+*.raw
+*.m4a
+
+# ML models
+ai/voice/parakeet-tdt-0.6b-v2-coreml/
+
+# Swift build artifacts
+ai/voice/.build/
+
+# ONNX runtime wasm/mjs
+**/ort/
+
+# large demo assets
+cua/packages/website/demo/assets/
+
+# lock files for sub-packages
+ai/bun.lock

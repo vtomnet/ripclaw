@@ -1,0 +1,21 @@
+{
+  "name": "frontend-core",
+  "version": "0.0.1",
+  "main": "dist/index.js",
+  "dependencies": {
+    "core": "workspace:*",
+    "llama-tokenizer-js": "^1.2.2",
+    "onnxruntime-web": "^1.23.0",
+    "whisper-feature-extractor": "workspace:*"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts"
+}

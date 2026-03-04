@@ -1,0 +1,1 @@
+/tmp/red_dot.png is 1024x768px png with dot at x=751, y=275 with radius=5px

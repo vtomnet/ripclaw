@@ -1,0 +1,143 @@
+Currently takes 5 seconds from speech_end to final tool call for "open youtube in firefox"
+
+2.1 seconds to do the tool calls start to finish
+1.5 seconds to call grok
+1.3 seconds to transcribe
+
+## Index
+
+```
+core              Turn detection, ASR, LLMs. Audio + face landmarks in, ui actions out.
+server            WebRTC/WS/HTTP server, counterpart to frontend-{web,native}. Builds on 'core'.
+frontend-core     Mediapipe, Silero VAD via ORT, maybe audio/camera recording routines. Seamlessly handles running fully locally, or offloading to server, via FSM.
+frontend-web      Builds on frontend-core, includes VNC and maybe a Linux VM runner.
+frontend-native   Tauri program, otherwise builds on frontend-core. + UI automation.
+```
+
+## Principles
+
+1. All user input is error
+2. Doing right > doing nothing > doing wrong
+
+## Features
+
+- Very fast agent
+- Smart, async agent
+- Better dwell-to-click
+- Remote control
+
+Paper title idea: Smart, Fast, Cheap; Choose Three: ...
+
+
+## Perf
+
+Client perf: good / medium / bad
+Client network: good / bad / none
+Target device: self / peer / cloud(demo)
+
+Option 1: Hybrid. Conditionally offload some ML (between none and most) to $ML_SERVER, dependent on battery, perf, network, user prefs, etc. Once client gets a set of actions, sends them to $HOST_SERVER (potentially self).
+
+Option 2: Assume $ML_SERVER == $HOST_SERVER. WebRTC to $SERVER, client streams audio out, screen in. Hybrid ML. What if $HOST_SERVER is weak?
+
+Problem with treating ML_SERVER and HOST_SERVER as separate is that, if they are the same machine, we add latency from unnecessary RTTs.
+
+Option 1: Client records data -> processes locally OR sends to $ML_SERVER -> executes OR sends to $HOST_SERVER.
+
+Option 2: Client records data -> processes locally OR sends to $SERVER -> $SERVER processes locally
+
+---
+
+Option 1:
+> Client records data -> processes locally -> executes locally
+> Client records data -> sends to $ML_SERVER -> executes locally
+> Client records data -> sends to $ML_SERVER -> sends to $HOST_SERVER
+> Client records data -> processes locally -> sends to $HOST_SERVER
+> Client records data -> sends to $SERVER -> $SERVER processes and executes
+
+
+perf | net  | target | notes
+---- | ---- | ------ | -----
+good | good | self   |
+good | good | peer   |
+good | good | cloud  |
+
+good | bad  | self   |
+good | bad  | peer   |
+good | bad  | cloud  |
+
+good | none | self   |
+good | none | peer   |
+good | none | cloud  |
+
+med  | good | self   |
+med  | good | peer   |
+med  | good | cloud  |
+
+med  | bad  | self   |
+med  | bad  | peer   |
+med  | bad  | cloud  |
+
+med  | none | self   |
+med  | none | peer   |
+med  | none | cloud  |
+
+bad  | good | self   |
+bad  | good | peer   |
+bad  | good | cloud  |
+
+bad  | bad  | self   |
+bad  | bad  | peer   |
+bad  | bad  | cloud  |
+
+bad  | none | self   |
+bad  | none | peer   |
+bad  | none | cloud  |
+
+---
+
+Tray icons downloaded from FontAwesome and converted with:
+> `magick -background transparent -fill black -size 22x22 microphone.svg microphone-tray.png`
+> `magick -background transparent -fill black -size 44x44 microphone.svg microphone-tray@2x.png`
+
+cursor.svg is from Apple's Sketch files
+
+TODO tell llm what the screen size is. Also, for clicks to work, need to reverse the screenshot downscaling
+
+---
+
+The current idea is:
+
+1. Record microphone into ~2s ring buffer
+2. Run VAD continuously
+3. On speech start:
+  3.1. Copy ring buffer to speech buffer
+  3.2. Start turn detection
+4. Every ~500ms, transcribe audio with big model
+5. On predicted EOT:
+  5.1. Transcribe last chunk with small model
+  5.2. Concurrently start transcribing last chunk with big model
+  5.3. Ask LLM for function calls
+  5.4. When big model transcript is received, compare with small model transcript and maybe goto 5.3
+  5.5. If VAD detects speech since predicted EOT, goto 5.1
+  5.6. Run LLM's response
+  5.7. Pass initial and final screenshots to VLM to evaluate success
+  5.8. If not successful, activate agent
+
+Language model has these tools:
+- open(thing)        Opens URLs, applications, files/documents, etc.
+- click(thing)       Thing can X,Y or an element on the page, found via, DOm/AX parsing, YOLO, etc.
+- scroll(dir, dist)  Scrolls in `dir`ection (up, down, left, right), by the given distance.
+- keys(str, ...)     Types text and/or sends keypresses.
+- escalate()         If the instructions seem very complex, automatically send to agent
+
+Each tool is as liberal as possible in its input. Also, each one implicitly waits ~500ms after executing.
+(Later, might use other signals to tell when actions have finished, like page load status, SSIM on
+before/after screenshots, network/cpu activity, etc.)
+
+Possibly use speculative turn detection: try to detect when the user will stop speaking a few hundred ms
+before they do, and then try to predict what they will say next. Only pursue if it will likely save a
+meaningful amount of time and can be reasonably accurate.
+
+The first language model is *only* single pass.
+
+Also, there should be a memory function for things like "don't use X button"

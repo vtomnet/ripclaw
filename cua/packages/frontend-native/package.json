@@ -1,0 +1,47 @@
+{
+  "name": "frontend-native",
+  "version": "0.0.1",
+  "main": "./dist/main/index.js",
+  "scripts": {
+    "build": "electron-vite build && bun run postbuild",
+    "postbuild": "cp src/renderer/public/assets/*.wasm dist/renderer/ && cp src/renderer/public/assets/*ort*.mjs dist/renderer/ && cp src/renderer/public/assets/*.wasm dist/renderer/assets/ && cp src/renderer/public/assets/*ort*.mjs dist/renderer/assets/",
+    "dev": "electron-vite dev",
+    "start": "bun run build && bun run dev",
+    "//dev:react": "vite",
+    "//build:react": "vite build",
+    "//build:electron": "bun build main.ts --target=node --outdir=dist-electron && bun build preload.ts --target=node --outdir=dist-electron",
+    "//dev:electron": "VITE_DEV_SERVER_URL=http://localhost:5173 bun run dist-electron/main.js",
+    "//start": "bun run dev:react & bun run build:electron && bun run dev:electron"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.1.0",
+    "@fortawesome/free-brands-svg-icons": "^7.1.0",
+    "@fortawesome/free-regular-svg-icons": "^7.1.0",
+    "@fortawesome/free-solid-svg-icons": "^7.1.0",
+    "@fortawesome/react-fontawesome": "^3.1.0",
+    "@jitsi/robotjs": "^0.6.18",
+    "@react-three/fiber": "^8.17.14",
+    "@tailwindcss/vite": "^4.1.14",
+    "electron-rebuild": "^3.2.9",
+    "frontend-core": "workspace:*",
+    "llama-tokenizer-js": "^1.2.2",
+    "onnxruntime-web": "^1.23.0",
+    "open-things": "workspace:*",
+    "openai": "^6.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^4.1.14",
+    "three": "^0.180.0",
+    "whisper-feature-extractor": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.2.1",
+    "electron": "^38.2.1",
+    "electron-vite": "^4.0.1",
+    "vite-plugin-svgr": "^4.5.0"
+  }
+}

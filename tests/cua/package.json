@@ -1,0 +1,17 @@
+{
+  "name": "test",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.44",
+    "@ai-sdk/openai": "^3.0.29",
+    "@ai-sdk/openai-compatible": "^2.0.30",
+    "@openrouter/ai-sdk-provider": "^2.2.3",
+    "ai": "^6.0.86"
+  }
+}
